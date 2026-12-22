@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--li
 <main class="wrap"><section class="hero"><span class="badge"><span class="dot"></span> LIVE NOW · 24/7 HD</span>
 <h1>Madinah Live — Masjid an-Nabawi</h1>
 <p class="lead">The Prophet's Mosque in Madinah, live around the clock from the official Saudi Sunnah TV broadcast — the five daily prayers, Friday khutbah and Ramadan Taraweeh.</p></section>
-<div class="player"><iframe id="live-frame" title="Masjid an-Nabawi, Madinah — Sunnah TV" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&mute=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="player"><iframe id="live-frame" title="Masjid an-Nabawi, Madinah — Sunnah TV" src="https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <p class="small" style="text-align:center">Source: <span id="stream-title">Masjid an-Nabawi, Madinah — Sunnah TV</span> · Makkah time now: <b id="makkah-clock">—</b> · Stream starts muted — tap the speaker icon for sound. If it stalls, <a href="https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw/live" target="_blank" rel="noopener">open the official live page on YouTube</a>.</p>
 <div class="switch"><a class="btn" href="index.html">🕋 Back to Makkah Live</a></div>
 <div class="adslot">Advertisement space — AdSense unit goes here after approval (responsive, below the player so it never blocks the stream)</div><figure class="photo"><img src="masjid-nabawi.jpg" alt="Masjid an-Nabawi in Madinah with the Green Dome, seen through a star-shaped frame" loading="lazy" width="960"><figcaption>Masjid an-Nabawi and the Green Dome, Madinah. Photo: <a href="https://commons.wikimedia.org/wiki/File:Al-Masjid_al-Nabawi_-_panoramio_(2).jpg" rel="noopener">Tevfik Teker</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>, via Wikimedia Commons (resized).</figcaption></figure>
@@ -71,7 +71,8 @@ async function loadPrayers(){
 }
 loadPrayers();
 function switchStream(which){const f=$('#live-frame');if(!f)return;
- f.src='https://www.youtube-nocookie.com/embed/live_stream?channel='+(which==='madinah'?'UCROKYPep-UuODNwyipe6JMw':'UCos52azQNBgW63_9uDJoPDA')+'&autoplay=1&mute=1&rel=0&modestbranding=1';
+ f.src=(which==='madinah'?'https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1':'https://www.youtube.com/embed/IsJTAdC3-Jw?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1');
  document.querySelectorAll('.switch .btn').forEach(b=>b.classList.toggle('active',b.dataset.stream===which));
  $('#stream-title').textContent=which==='madinah'?'Masjid an-Nabawi, Madinah — Sunnah TV':'Masjid al-Haram, Makkah — Saudi Quran TV';}
+function reloadStream(){const f=$('#live-frame');if(!f)return;const u=f.src;f.src='about:blank';setTimeout(()=>{f.src=u;},300);}
 </script></body></html>

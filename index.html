@@ -31,11 +31,11 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--li
 <main class="wrap"><section class="hero"><span class="badge"><span class="dot"></span> LIVE NOW · 24/7 HD</span>
 <h1>Makkah Live — the Holy Kaaba, around the clock</h1>
 <p class="lead">Watch Masjid al-Haram live from Makkah (Mecca): the Kaaba, the continuous tawaf, and the five daily prayers — embedded from the official Saudi Quran TV broadcast, free on any device.</p></section>
-<div class="player"><iframe id="live-frame" title="Masjid al-Haram, Makkah — Saudi Quran TV" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCos52azQNBgW63_9uDJoPDA&autoplay=1&mute=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="player"><iframe id="live-frame" title="Masjid al-Haram, Makkah — Saudi Quran TV" src="https://www.youtube.com/embed/IsJTAdC3-Jw?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <p class="small" style="text-align:center">Source: <span id="stream-title">Masjid al-Haram, Makkah — Saudi Quran TV</span> · Makkah time now: <b id="makkah-clock">—</b> · Stream starts muted — tap the speaker icon for sound. If it stalls, <a href="https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live" target="_blank" rel="noopener">open the official live page on YouTube</a>.</p>
 <div class="switch"><button class="btn active" data-stream="makkah" onclick="switchStream('makkah')">🕋 Makkah</button>
 <button class="btn" data-stream="madinah" onclick="switchStream('madinah')">🕌 Madinah</button>
-<a class="btn gold" href="madinah-live.html">Open Madinah Live page</a></div>
+<button class="btn" onclick="reloadStream()">↻ Reload stream</button><a class="btn gold" href="madinah-live.html">Open Madinah Live page</a></div>
 <div class="adslot">Advertisement space — AdSense unit goes here after approval (responsive, below the player so it never blocks the stream)</div><figure class="photo"><img src="kaaba-tawaf.jpg" alt="Pilgrims performing tawaf around the Kaaba in Masjid al-Haram, Makkah" loading="lazy" width="960"><figcaption>Pilgrims performing tawaf around the Kaaba, Masjid al-Haram. Photo: <a href="https://commons.wikimedia.org/wiki/File:Kaaba,_Never_still.jpg" rel="noopener">omar_chatriwala</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, via Wikimedia Commons (resized).</figcaption></figure>
 <h2>Today's prayer times in Makkah (Umm al-Qura)</h2><p class="small" id="hijri">Loading today's date…</p>
 <div class="prayers" id="prayer-box" data-city="Makkah" data-country="Saudi Arabia" data-method="4"><p class="small">Loading prayer times…</p></div>
@@ -83,7 +83,8 @@ async function loadPrayers(){
 }
 loadPrayers();
 function switchStream(which){const f=$('#live-frame');if(!f)return;
- f.src='https://www.youtube-nocookie.com/embed/live_stream?channel='+(which==='madinah'?'UCROKYPep-UuODNwyipe6JMw':'UCos52azQNBgW63_9uDJoPDA')+'&autoplay=1&mute=1&rel=0&modestbranding=1';
+ f.src=(which==='madinah'?'https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1':'https://www.youtube.com/embed/IsJTAdC3-Jw?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1');
  document.querySelectorAll('.switch .btn').forEach(b=>b.classList.toggle('active',b.dataset.stream===which));
  $('#stream-title').textContent=which==='madinah'?'Masjid an-Nabawi, Madinah — Sunnah TV':'Masjid al-Haram, Makkah — Saudi Quran TV';}
+function reloadStream(){const f=$('#live-frame');if(!f)return;const u=f.src;f.src='about:blank';setTimeout(()=>{f.src=u;},300);}
 </script></body></html>
